@@ -6,52 +6,133 @@ interface Props {
   description?: string;
 }
 
-const { title, description = "Official website of Hon. Antony Manyara—youth advocate, student leader, and visionary committed to shaping a more prosperous, equitable Kenya." } = Astro.props;
+const {
+  title,
+  description = 'Official website of Antony Manyara, senatorial aspirant for Meru County.',
+} = Astro.props;
+const canonicalUrl = 'https://antonymanyara.org/';
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="{description}" /> <!-- Fixed meta tag syntax -->
-    <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Fixed syntax -->
-
-    <!-- Corrected Favicon Links -->
-    <link rel="icon" type="image/png" href="/favicon.png?v=2" />
-    <link rel="shortcut icon" href="/favicon.ico?v=2" />
-
-    <meta name="generator" content="{Astro.generator}" /> <!-- Fixed syntax -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="preload" as="image" href="/antony-manyara-hero.webp" fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://antonymanyara.org/antony-manyara-hero.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C1KE84YC5Q"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      
-      gtag('config', 'G-C1KE84YC5Q');
-    </script>
   </head>
-  <body class="min-h-screen bg-gray-50">
+  <body>
     <slot />
   </body>
 </html>
 
 <style is:global>
   :root {
-    --accent: 237, 137, 54;
-    --accent-light: 251, 146, 60;
-    --accent-dark: 234, 88, 12;
-    --accent-gradient: linear-gradient(
-      45deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-light)) 30%,
-      white 60%
-    );
+    color-scheme: light;
+    --paper: #fff;
+    --white: #fff;
+    --ink: #171717;
+    --muted: #444;
+    --line: #171717;
+    --soft: #f4f4f4;
+    --red: #850000;
+    --red-dark: #650000;
+    --content: 1200px;
+    --sans: "Inter Variable", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background: var(--paper);
+  }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--sans);
+    font-optical-sizing: auto;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  .skip-link {
+    position: absolute;
+    z-index: 50;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    background: var(--ink);
+    transform: translateY(-160%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #c13b45;
+    outline-offset: 4px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    color: var(--white);
+    background: var(--red);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 </style>

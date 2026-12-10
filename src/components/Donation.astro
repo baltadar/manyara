@@ -1,0 +1,233 @@
+<section id="donate" class="donate-section" aria-labelledby="donate-title">
+  <div class="donate-shell">
+    <div class="donate-heading">
+      <p class="section-kicker">CONTRIBUTE</p>
+      <h2 id="donate-title">Support a future<br /><span>built with Meru.</span></h2>
+      <p>Contributions help Antony’s campaign reach more people and carry Meru’s priorities forward.</p>
+    </div>
+
+    <div class="donation-grid">
+      <article class="donation-card bank-card">
+        <p class="donation-label">BANK TRANSFER</p>
+        <h3>Family Bank</h3>
+        <dl>
+          <div><dt>Account name</dt><dd>Manyara Muchui Antony</dd></div>
+          <div><dt>Account number</dt><dd class="account-number">035000063447</dd></div>
+          <div><dt>Branch</dt><dd>Family Bank Towers Retail</dd></div>
+          <div><dt>Branch code</dt><dd>035</dd></div>
+          <div><dt>SWIFT</dt><dd>FABLKENA</dd></div>
+        </dl>
+      </article>
+
+      <article class="donation-card">
+        <p class="donation-label">PAYPAL</p>
+        <h3>PayPal account</h3>
+        <p class="donation-email">archmanyara@gmail.com</p>
+      </article>
+
+      <article class="donation-card bitcoin-card">
+        <p class="donation-label">BITCOIN</p>
+        <h3>Digital contribution</h3>
+        <p class="bitcoin-address">1DPhnTSb1D8meHJGZU8y19vwzVdGip5orw</p>
+      </article>
+    </div>
+    <p class="donate-note">For contribution questions, please <a href="mailto:archmanyara@gmail.com">contact Antony’s team</a>.</p>
+  </div>
+</section>
+
+<style>
+  .donate-section {
+    padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+    background: #fff;
+  }
+
+  .donate-shell {
+    width: min(calc(100% - 3rem), 1200px);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 2px solid #111;
+  }
+
+  .donate-heading {
+    display: grid;
+    grid-template-columns: 1fr 0.7fr;
+    align-items: end;
+    gap: 1rem 3rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-kicker {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--red);
+    font-size: 0.67rem;
+    font-weight: 850;
+    letter-spacing: 0.18em;
+  }
+
+  h2 {
+    margin: 0;
+    color: #333;
+    font-size: clamp(2.8rem, 5.6vw, 5rem);
+    font-weight: 790;
+    letter-spacing: -0.07em;
+    line-height: 0.98;
+  }
+
+  h2 span {
+    color: var(--red);
+  }
+
+  .donate-heading > p:last-child {
+    max-width: 420px;
+    margin: 0 0 0.2rem;
+    color: #444;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .donation-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 0.8fr;
+    border-top: 2px solid #111;
+    border-left: 2px solid #111;
+  }
+
+  .donation-card {
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 1.6rem);
+    border-right: 2px solid #111;
+    border-bottom: 2px solid #111;
+  }
+
+  .donation-label {
+    margin: 0 0 1.3rem;
+    color: var(--red);
+    font-size: 0.64rem;
+    font-weight: 850;
+    letter-spacing: 0.16em;
+  }
+
+  h3 {
+    margin: 0 0 1rem;
+    color: #333;
+    font-size: 1.35rem;
+    font-weight: 760;
+    letter-spacing: -0.04em;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr;
+    gap: 0.75rem;
+  }
+
+  dt,
+  dd {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  dt {
+    color: #646464;
+  }
+
+  dd {
+    color: #222;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .account-number {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+  }
+
+  .donation-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #222;
+    font-size: 0.9rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+    text-decoration-color: var(--red);
+    text-underline-offset: 0.25em;
+  }
+
+  .donation-link span {
+    color: var(--red);
+  }
+
+  .donation-email {
+    margin: 0;
+    color: #222;
+    font-size: 0.9rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .bitcoin-address {
+    margin: 0;
+    padding: 0.8rem;
+    border: 1px solid #888;
+    color: #222;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .donate-note {
+    margin: 1.25rem 0 0;
+    color: #555;
+    font-size: 0.84rem;
+  }
+
+  .donate-note a {
+    color: var(--red);
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 900px) {
+    .donation-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .bank-card {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .donate-shell {
+      width: min(calc(100% - 2rem), 700px);
+      padding: 1rem;
+    }
+
+    .donate-heading {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+
+    .section-kicker {
+      grid-column: 1;
+    }
+
+    .donation-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bank-card {
+      grid-column: 1;
+    }
+  }
+</style>

@@ -3,22 +3,27 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
+import Vision from '../components/Vision.astro';
 import Leadership from '../components/Leadership.astro';
 import MediaGallery from '../components/MediaGallery.astro';
+import Donation from '../components/Donation.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
-
-// Import React icons via a separate component
-import Icons from '../components/Icons.jsx';
 ---
 
-<Layout title="Dr. Hon. Antony Manyara - Youth Leader & Visionary">
+<Layout
+  title="Antony Manyara | Senatorial Aspirant for Meru County"
+  description="Meet Antony Manyara, a Meru-born youth advocate and senatorial aspirant focused on service, opportunity, and a stronger voice for Meru County."
+>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <Header />
-  <main>
+  <main id="main-content" tabindex="-1">
     <Hero />
     <About />
+    <Vision />
     <Leadership />
     <MediaGallery />
+    <Donation />
     <Contact />
   </main>
   <Footer />

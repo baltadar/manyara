@@ -1,69 +1,246 @@
-<section class="relative h-screen overflow-hidden text-white">
-  <!-- Background Video -->
-  <video
-    id="bg-video"
-    autoplay
-    muted
-    playsinline
-    class="absolute top-0 left-0 w-full h-full object-cover z-0"
-    style="
-      filter:
-        brightness(1.6)
-        contrast(1.15)
-        saturate(1.1)
-        drop-shadow(0 0 1px rgba(255,255,255,0.15));
-    "
-  >
-    <source
-      src="https://res.cloudinary.com/ddwam3xle/video/upload/v1745440346/Manyara2_c3dj38.mp4"
-      type="video/mp4"
-    />
-    Your browser does not support the video tag.
-  </video>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-shell">
+    <figure class="hero-portrait">
+      <img
+        src="/antony-manyara-hero.webp"
+        alt="Antony Manyara, wearing a black shirt, gesturing toward the camera"
+        width="1000"
+        height="1500"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption>ANTONY MANYARA <span>·</span> MERU COUNTY</figcaption>
+    </figure>
 
-  <!-- Subtle Overlay (or remove this div if you want no overlay) -->
-  <div class="absolute inset-0 bg-gradient-to-br from-slate-900/20 to-blue-900/10 z-10"></div>
+    <div class="hero-copy">
+      <p class="hero-kicker"><span aria-hidden="true"></span> SENATORIAL ASPIRANT <i>·</i> MERU COUNTY, KENYA</p>
+      <h1 id="hero-title">Meru’s future.<br /><span>Built together.</span></h1>
+      <p class="hero-summary">
+        Born and raised in Meru, Antony Manyara has spent years in student leadership and public advocacy. Now, he is stepping forward to vie for Senator of Meru County.
+      </p>
+      <div class="hero-actions">
+        <a class="action action-primary" href="#about">Meet Antony</a>
+        <a class="action action-text" href="#vision">Why I’m running <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="hero-service"><span aria-hidden="true"></span> Former Deputy Party Leader, <strong>NEDP Party</strong></p>
+    </div>
 
-  <!-- Text Overlay -->
-  <div
-    class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 bg-black/30 px-12 py-6 rounded-lg text-center w-full max-w-3xl"
-  >
-    <h1
-      class="text-3xl md:text-4xl font-extrabold mb-2 tracking-tight text-slate-50"
-      style="text-shadow: 2px 2px 4px rgba(0,0,0,0.8);"
-    >
-      Dr. Hon. Antony Manyara, HSC.
-    </h1>
-    <p
-      class="text-base md:text-lg mb-4 text-slate-50"
-      style="text-shadow: 1px 1px 3px rgba(0,0,0,0.7);"
-    >
-      Visionary Youth Leader for Kenya’s Transformation
-    </p>
-    <a
-      href="#about"
-      class="inline-block bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-full shadow-md transform transition duration-300 hover:scale-105"
-    >
-      Learn More
-    </a>
+    <div class="hero-rule"><span>PEOPLE OVER POWER</span><span>ACTION OVER RHETORIC</span></div>
   </div>
-
-  <!-- Seek 60→130s and loop -->
-  <script>
-    const video = document.getElementById('bg-video');
-    const START = 60;
-    const END = 130;
-
-    video.addEventListener('loadedmetadata', () => {
-      video.currentTime = START;
-      video.play();
-    });
-
-    video.addEventListener('timeupdate', () => {
-      if (video.currentTime >= END) {
-        video.currentTime = START;
-        video.play();
-      }
-    });
-  </script>
 </section>
+
+<style>
+  .hero {
+    padding: clamp(1.25rem, 3vw, 2.5rem) 0 clamp(3.5rem, 7vw, 6rem);
+    background: #fff;
+  }
+
+  .hero-shell {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.86fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5.5rem);
+    width: min(calc(100% - 3rem), 1320px);
+    margin: 0 auto;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    border: 2px solid var(--ink);
+  }
+
+  .hero-portrait {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+    background: #424b4b;
+  }
+
+  .hero-portrait img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 32%;
+  }
+
+  .hero-portrait figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 0.9rem 1rem;
+    color: #fff;
+    background: rgb(0 0 0 / 82%);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+  }
+
+  .hero-portrait figcaption span {
+    margin: 0 0.35rem;
+    color: #e2a1a1;
+  }
+
+  .hero-copy {
+    grid-column: 2;
+    grid-row: 1;
+    padding: clamp(0.5rem, 2vw, 1.5rem) clamp(0rem, 2vw, 1.5rem) clamp(0.5rem, 2vw, 1.5rem) 0;
+  }
+
+  .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.68rem;
+    font-weight: 850;
+    letter-spacing: 0.16em;
+  }
+
+  .hero-kicker > span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  .hero-kicker i {
+    color: var(--red);
+    font-style: normal;
+  }
+
+  h1 {
+    margin: 1.4rem 0 1.5rem;
+    font-size: clamp(3.45rem, 7.2vw, 6.25rem);
+    font-weight: 850;
+    letter-spacing: -0.078em;
+    line-height: 0.94;
+    text-wrap: balance;
+  }
+
+  h1 span {
+    color: var(--red);
+  }
+
+  .hero-summary {
+    max-width: 600px;
+    margin: 0;
+    color: #3f3f3f;
+    font-size: clamp(1.05rem, 1.55vw, 1.25rem);
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.3rem;
+    margin-top: 2rem;
+  }
+
+  .action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 50px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .action-primary {
+    padding: 0.8rem 1.2rem;
+    color: #fff;
+    background: #000;
+    transition: background 160ms ease;
+  }
+
+  .action-primary:hover {
+    background: var(--red);
+  }
+
+  .action-text {
+    color: var(--ink);
+  }
+
+  .action-text span {
+    color: var(--red);
+    font-size: 1.2rem;
+  }
+
+  .hero-service {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 2.3rem 0 0;
+    color: #5b5b5b;
+    font-size: 0.82rem;
+  }
+
+  .hero-service > span {
+    width: 24px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  .hero-service strong {
+    color: var(--ink);
+  }
+
+  .hero-rule {
+    display: flex;
+    justify-content: space-between;
+    grid-column: 1 / -1;
+    padding: 0.85rem 0 0;
+    border-top: 1px solid #aaa;
+    color: #444;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+  }
+
+  @media (max-width: 800px) {
+    .hero-shell {
+      grid-template-columns: 1fr;
+      width: min(calc(100% - 2rem), 700px);
+      gap: 2rem;
+      padding: 1rem;
+    }
+
+    .hero-portrait,
+    .hero-copy,
+    .hero-rule {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .hero-copy {
+      padding: 0 0.4rem 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(3.4rem, 11.5vw, 6rem);
+    }
+  }
+
+  @media (max-width: 460px) {
+    .hero-kicker {
+      flex-wrap: wrap;
+      font-size: 0.59rem;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-actions {
+      gap: 0.8rem 1rem;
+    }
+
+    .hero-rule {
+      font-size: 0.53rem;
+      letter-spacing: 0.11em;
+    }
+  }
+</style>

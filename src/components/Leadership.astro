@@ -1,58 +1,155 @@
-<section id="leadership" class="py-20 bg-gradient-to-b from-purple-50 to-purple-100 text-gray-900">
-  <div class="container mx-auto px-6 max-w-4xl">
-    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-green-700">
-      Leadership
-    </h2>
-
-    <div class="space-y-10">
-      <div>
-        <h3 class="text-2xl font-semibold mb-2 text-green-700">
-          President, Kenya University Students Organization (KUSO)
-        </h3>
-        <p>
-          Leading the umbrella body for all university students in Kenya since 2020, advocating for student welfare, policy reform, and national youth inclusion.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="text-2xl font-semibold mb-2 text-green-700">
-          Chairperson, East African Students Union (EASU)
-        </h3>
-        <p>
-          Elected by delegates from across East Africa to represent regional student interests and promote cross-border collaboration on education and youth leadership.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="text-2xl font-semibold mb-2 text-green-700">
-          UNSA Chairperson, University of Nairobi
-        </h3>
-        <p>
-          Pioneered peaceful student elections and represented over 80,000 students as the inaugural Chair of the reformed University of Nairobi Students Association.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="text-2xl font-semibold mb-2 text-green-700">
-          Global & Continental Representation
-        </h3>
-        <p>
-          Served on the Commonwealth Youth Council, Africa Progress Group, and African Union Youth Association Security Council, amplifying youth voices globally.
-        </p>
-      </div>
+<section id="leadership" class="service-section" aria-labelledby="service-title">
+  <div class="service-shell">
+    <div class="service-intro">
+      <p class="section-kicker"><span>03</span> A RECORD OF SERVICE</p>
+      <h2 id="service-title">Experience to bring<br /><span>back home.</span></h2>
+      <p class="service-summary">
+        From student representation to civic advocacy, Antony’s work has centered on making institutions more responsive to the people they serve.
+      </p>
     </div>
 
-    <div class="mt-16">
-      <h3 class="text-2xl font-bold mb-4 text-green-700">
-        Awards & Recognition
-      </h3>
-      <ul class="list-disc list-inside space-y-2">
-        <li>Head of State Commendation (HSC) awarded by President Uhuru Kenyatta</li>
-        <li>Ambassador of Sustainable Housing under the Ministry of Housing</li>
-        <li>Honored by Africa Progress Group (APG) for youth leadership</li>
-        <li>Commended by the University of Nairobi Vice Chancellor for outstanding leadership</li>
-        <li>Recognized by the Ministry of Education for peace-building efforts</li>
-      </ul>
+    <div class="service-list">
+      <article class="service-item">
+        <p class="service-date">2018 / 2019</p>
+        <div><h3>Inaugural Chairperson, UNSA</h3><p>University of Nairobi Students Association</p></div>
+        <span aria-hidden="true">↗</span>
+      </article>
+      <article class="service-item">
+        <p class="service-date">Since 2020</p>
+        <div><h3>President, KUSO</h3><p>Kenya University Students Organization</p></div>
+        <span aria-hidden="true">↗</span>
+      </article>
+      <article class="service-item">
+        <p class="service-date">Regional</p>
+        <div><h3>Leadership, East African Students Union</h3><p>Representing student and youth voices across the region</p></div>
+        <span aria-hidden="true">↗</span>
+      </article>
+      <article class="service-item">
+        <p class="service-date">Recent service</p>
+        <div><h3>Deputy Party Leader, NEDP</h3><p>Served with the party led by Mike Sonko</p></div>
+        <span aria-hidden="true">↗</span>
+      </article>
     </div>
   </div>
 </section>
+
+<style>
+  .service-section {
+    padding: clamp(5rem, 10vw, 9rem) 0;
+    background: var(--paper);
+  }
+
+  .service-shell {
+    display: grid;
+    grid-template-columns: 0.72fr 1.1fr;
+    gap: clamp(3rem, 9vw, 8rem);
+    width: min(calc(100% - 3rem), var(--content));
+    margin: 0 auto;
+  }
+
+  .section-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0 0 1.4rem;
+    color: var(--red);
+    font-size: 0.7rem;
+    font-weight: 850;
+    letter-spacing: 0.19em;
+  }
+
+  .section-kicker span {
+    color: #a09a93;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.7rem, 5.3vw, 4.6rem);
+    font-weight: 820;
+    letter-spacing: -0.075em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  h2 span {
+    color: var(--red);
+  }
+
+  .service-summary {
+    max-width: 370px;
+    margin: 1.6rem 0 0;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .service-list {
+    border-top: 1px solid var(--ink);
+  }
+
+  .service-item {
+    display: grid;
+    grid-template-columns: 110px 1fr 24px;
+    align-items: start;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .service-date {
+    margin: 0.25rem 0 0;
+    color: var(--red);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .service-item h3 {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    font-weight: 780;
+    letter-spacing: -0.04em;
+    line-height: 1.25;
+  }
+
+  .service-item div p {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .service-item > span {
+    color: #a09a93;
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 760px) {
+    .service-shell {
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      width: min(calc(100% - 2rem), var(--content));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .service-item {
+      grid-template-columns: 1fr 22px;
+      gap: 0.4rem 1rem;
+    }
+
+    .service-date {
+      grid-column: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .service-item div {
+      grid-column: 1;
+    }
+
+    .service-item > span {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+</style>
