@@ -1,0 +1,189 @@
+<section id="vision" class="vision-section" aria-labelledby="vision-title">
+  <div class="vision-shell">
+    <div class="vision-heading">
+      <div>
+        <p class="section-kicker">WHY I’M RUNNING <span>·</span> MY PRIORITIES</p>
+        <h2 id="vision-title">A future where<br /><span>Meru can thrive.</span></h2>
+      </div>
+      <p class="vision-intro">
+        A strong county is built when people can find opportunity, access essential services and share in the value created by their work.
+      </p>
+    </div>
+
+    <div class="priority-grid">
+      <article class="priority-card">
+        <span class="priority-number">01</span>
+        <h3>Work for youth</h3>
+        <p>Back practical routes to work and enterprise so young people can build a future here in Meru.</p>
+        <span class="priority-rule" aria-hidden="true"></span>
+      </article>
+      <article class="priority-card">
+        <span class="priority-number">02</span>
+        <h3>Health access for Meru residents</h3>
+        <p>Advance reliable, affordable care that is easier to reach for families across the county.</p>
+        <span class="priority-rule" aria-hidden="true"></span>
+      </article>
+      <article class="priority-card">
+        <span class="priority-number">03</span>
+        <h3>Education that opens doors</h3>
+        <p>Strengthen learning and skills pathways that prepare Meru’s young people for the future they choose.</p>
+        <span class="priority-rule" aria-hidden="true"></span>
+      </article>
+      <article class="priority-card">
+        <span class="priority-number">04</span>
+        <h3>Agriculture value addition</h3>
+        <p>Support local processing, stronger market links and better returns for the farmers who power Meru.</p>
+        <span class="priority-rule" aria-hidden="true"></span>
+      </article>
+    </div>
+
+    <a class="vision-link" href="#contact">Share what matters to you <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<style>
+  .vision-section {
+    padding: clamp(5rem, 9vw, 8rem) 0;
+    color: var(--ink);
+    background: #fff;
+  }
+
+  .vision-shell {
+    width: min(calc(100% - 3rem), 1200px);
+    margin: 0 auto;
+  }
+
+  .vision-heading {
+    display: grid;
+    grid-template-columns: 1.1fr 0.7fr;
+    align-items: end;
+    gap: 3rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .section-kicker {
+    margin: 0 0 1.3rem;
+    color: var(--red);
+    font-size: 0.67rem;
+    font-weight: 850;
+    letter-spacing: 0.18em;
+  }
+
+  .section-kicker span {
+    color: #777;
+  }
+
+  h2 {
+    margin: 0;
+    color: #333;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 790;
+    letter-spacing: -0.07em;
+    line-height: 0.96;
+  }
+
+  h2 span {
+    color: var(--red);
+  }
+
+  .vision-intro {
+    max-width: 480px;
+    margin: 0 0 0.3rem;
+    color: #424242;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.75;
+  }
+
+  .priority-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 2px solid #111;
+    border-left: 2px solid #111;
+  }
+
+  .priority-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 250px;
+    padding: clamp(1.5rem, 3.5vw, 3rem);
+    border-right: 2px solid #111;
+    border-bottom: 2px solid #111;
+    background: #fff;
+    transition: background 160ms ease;
+  }
+
+  .priority-card:hover {
+    background: #f7f7f7;
+  }
+
+  .priority-number {
+    color: var(--red);
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.18em;
+  }
+
+  h3 {
+    max-width: 25rem;
+    margin: 1.6rem 0 0.8rem;
+    color: #303030;
+    font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+    font-weight: 760;
+    letter-spacing: -0.045em;
+    line-height: 1.16;
+  }
+
+  .priority-card p {
+    max-width: 34rem;
+    margin: 0 0 1.5rem;
+    color: #4c4c4c;
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+
+  .priority-rule {
+    width: 2.5rem;
+    height: 3px;
+    margin-top: auto;
+    background: var(--red);
+  }
+
+  .vision-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1.8rem;
+    color: #333;
+    font-size: 0.78rem;
+    font-weight: 850;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .vision-link span {
+    color: var(--red);
+    font-size: 1.1rem;
+  }
+
+  @media (max-width: 760px) {
+    .vision-shell {
+      width: min(calc(100% - 2rem), 700px);
+    }
+
+    .vision-heading {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .priority-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .priority-card {
+      min-height: 215px;
+    }
+  }
+</style>

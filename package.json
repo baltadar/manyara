@@ -1,5 +1,5 @@
 {
-  "name": "@example/basics",
+  "name": "manyara-campaign-site",
   "type": "module",
   "version": "0.0.1",
   "private": true,
@@ -10,13 +10,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^3.0.9",
-    "@astrojs/tailwind": "^5.1.0",
     "@fontsource-variable/inter": "^5.0.16",
-    "astro": "^5.2.5",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-icons": "^5.0.1",
-    "tailwindcss": "^3.4.1"
+    "astro": "^5.2.5"
   }
 }

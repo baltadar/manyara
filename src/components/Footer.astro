@@ -1,12 +1,117 @@
----
----
-
-<footer class="bg-gray-900 text-white py-12">
-  <div class="container mx-auto px-4">
-    <div class="text-center">
-      <p class="text-lg font-semibold mb-2">Hon. Antony Manyara</p>
-      <p class="text-gray-400 mb-6">Empowering Kenya's Next Generation, One Step at a Time.</p>
-      <p class="text-sm text-gray-500">&copy; {new Date().getFullYear()} Hon. Antony Manyara. All Rights Reserved.</p>
+<footer class="site-footer">
+  <div class="footer-shell">
+    <a class="footer-brand" href="/" aria-label="Antony Manyara for Meru, home">
+      <span>ANTONY MANYARA</span>
+      <small>✦ FOR MERU ✦</small>
+    </a>
+    <p>People over power. Action over rhetoric.</p>
+    <nav aria-label="More from Antony">
+      <a href="https://show.antonymanyara.org" target="_blank" rel="noopener noreferrer">The Antony Manyara Show <span aria-hidden="true">↗</span></a>
+      <a href="https://books.antonymanyara.org" target="_blank" rel="noopener noreferrer">The Other Side of Hard <span aria-hidden="true">↗</span></a>
+      <a href="https://yaafrika.org" target="_blank" rel="noopener noreferrer">Youth Advocacy Africa <span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} Antony Manyara</span>
+      <a href="#main-content">Back to top ↑</a>
     </div>
   </div>
 </footer>
+
+<style>
+  .site-footer {
+    padding: 2.5rem 0 1.25rem;
+    color: #222;
+    background: #fff;
+  }
+
+  .footer-shell {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem 2rem;
+    width: min(calc(100% - 3rem), 1200px);
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    border-top: 2px solid #111;
+  }
+
+  .footer-brand {
+    display: grid;
+    width: fit-content;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+
+  .footer-brand span {
+    font-size: 0.8rem;
+    font-weight: 850;
+    letter-spacing: 0.12em;
+  }
+
+  .footer-brand small {
+    margin-top: 0.25rem;
+    color: var(--red);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+  }
+
+  .footer-shell > p {
+    margin: 0;
+    color: #555;
+    font-size: 0.9rem;
+  }
+
+  .footer-shell nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.3rem;
+    grid-column: 1 / -1;
+    padding: 1.25rem 0;
+    border-top: 1px solid #aaa;
+    border-bottom: 1px solid #aaa;
+  }
+
+  .footer-shell nav a,
+  .footer-bottom a {
+    color: #333;
+    font-size: 0.78rem;
+    text-decoration: none;
+  }
+
+  .footer-shell nav a:hover,
+  .footer-bottom a:hover {
+    color: var(--red);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .footer-shell nav span {
+    color: var(--red);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    grid-column: 1 / -1;
+    color: #666;
+    font-size: 0.72rem;
+  }
+
+  @media (max-width: 600px) {
+    .footer-shell {
+      grid-template-columns: 1fr;
+      width: min(calc(100% - 2rem), 700px);
+    }
+
+    .footer-shell nav,
+    .footer-bottom {
+      grid-column: 1;
+    }
+
+    .footer-shell nav {
+      display: grid;
+    }
+  }
+</style>

@@ -1,63 +1,233 @@
 ---
-import { Fragment } from 'react';
-import { FaBars } from 'react-icons/fa';
+const links = [
+  { href: '#about', label: 'Meet Antony' },
+  { href: '#vision', label: 'Why I’m Running' },
+  { href: '#leadership', label: 'Leadership' },
+  { href: '#media-gallery', label: 'Media' },
+];
 ---
 
-<head>
-  <link rel="canonical" href="https://antonymanyara.org">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5502677051443684"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.peasy.so/peasy.js" data-website-id="01jr8rgyft77ham9rk4qh8zq26" async></script>
-</head>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="/" aria-label="Antony Manyara for Meru, home">
+      <span class="brand-main">ANTONY MANYARA</span>
+      <span class="brand-tag"><i aria-hidden="true">✦</i> FOR MERU <i aria-hidden="true">✦</i></span>
+    </a>
 
-<header class="fixed w-full bg-white shadow-md z-50">
-  <div class="container mx-auto px-4">
-    <nav class="flex items-center justify-between h-16">
-      <a href="/" class="text-sm font-semibold text-primary">
-        Official Website | Hon. Antony Manyara
-      </a>
-
-      <div class="hidden md:flex space-x-6">
-        <a href="/" class="text-gray-600 hover:text-primary text-sm">Home</a>
-        <a href="#about" class="text-gray-600 hover:text-primary text-sm">About</a>
-        <a href="#vision" class="text-gray-600 hover:text-primary text-sm">Vision</a>
-        <a href="#leadership" class="text-gray-600 hover:text-primary text-sm">Leadership</a>
-        <a href="#media-gallery" class="text-gray-600 hover:text-primary text-sm">Media & Gallery</a>
-        <a href="https://show.antonymanyara.org" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-primary text-sm">Podcast</a>
-        <a href="#contact" class="text-gray-600 hover:text-primary text-sm">Contact</a>
-      </div>
-
-      <button class="md:hidden text-gray-600" aria-label="Menu">
-        <Fragment>
-          <FaBars class="w-5 h-5" />
-        </Fragment>
-      </button>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      <a href="#contact">Contact</a>
     </nav>
+
+    <a class="header-cta" href="#donate">Contribute</a>
+
+    <details class="mobile-menu">
+      <summary><span>Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></summary>
+      <nav aria-label="Mobile navigation">
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+        <a href="#contact">Contact</a>
+        <a class="mobile-menu-cta" href="#donate">Contribute <span aria-hidden="true">↗</span></a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<!-- Structured Data for SEO (Google Knowledge Panel) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Antony Manyara",
-  "url": "https://www.antonymanyara.org",
-  "image": "https://imgur.com/VKI0SuE",
-  "sameAs": [
-    "https://x.com/antonymanyara?lang=en",
-    "https://www.instagram.com/hon.antonymanyara/",
-    "https://ke.linkedin.com/in/arch-antony-manyara-b8863195",
-    "https://facebook.com/hon.antonymanyara/?_rdc=1&_rdr#"
-  ],
-  "jobTitle": "Public Figure",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Kenya University Students Organization"
-  },
-  "alumniOf": "University of Nairobi",
-  "knowsAbout": ["Leadership", "Advocacy", "Youth Empowerment"]
-}
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.mobile-menu').forEach((menu) => {
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => menu.removeAttribute('open'));
+    });
+  });
 </script>
+
+<style>
+  .site-header {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    border-bottom: 1px solid #d1d1d1;
+    background: #fff;
+  }
+
+  .nav-shell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: min(calc(100% - 3rem), 1320px);
+    min-height: 82px;
+    margin: 0 auto;
+  }
+
+  .brand {
+    display: grid;
+    flex: 0 0 auto;
+    gap: 0.2rem;
+    color: var(--ink);
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .brand-main {
+    font-size: 1.2rem;
+    font-weight: 950;
+    letter-spacing: -0.06em;
+  }
+
+  .brand-tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    color: var(--ink);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.25em;
+  }
+
+  .brand-tag i {
+    color: var(--red);
+    font-size: 0.65rem;
+    font-style: normal;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  .desktop-nav a {
+    color: var(--ink);
+    font-size: clamp(0.82rem, 1.2vw, 1rem);
+    font-weight: 620;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .desktop-nav a:hover {
+    color: var(--red);
+  }
+
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    min-height: 54px;
+    padding: 0.8rem 1.1rem;
+    color: #fff;
+    background: var(--red);
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 160ms ease;
+  }
+
+  .header-cta:hover,
+  .mobile-menu-cta:hover {
+    background: var(--red-dark);
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  @media (max-width: 980px) {
+    .desktop-nav {
+      gap: 0.85rem;
+    }
+
+    .desktop-nav a {
+      font-size: 0.78rem;
+    }
+
+    .header-cta {
+      min-width: 125px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .nav-shell {
+      width: min(calc(100% - 2rem), 1320px);
+      min-height: 72px;
+    }
+
+    .desktop-nav,
+    .header-cta {
+      display: none;
+    }
+
+    .mobile-menu {
+      position: relative;
+      display: block;
+    }
+
+    .mobile-menu summary {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.65rem 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .menu-icon {
+      display: grid;
+      gap: 4px;
+    }
+
+    .menu-icon i {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    .mobile-menu nav {
+      display: none;
+    }
+
+    .mobile-menu[open] nav {
+      position: absolute;
+      top: calc(100% + 0.8rem);
+      right: -0.5rem;
+      display: grid;
+      width: min(18rem, calc(100vw - 2rem));
+      padding: 0.65rem;
+      border: 1px solid var(--ink);
+      background: #fff;
+      box-shadow: 0 14px 30px rgb(0 0 0 / 10%);
+    }
+
+    .mobile-menu nav a {
+      padding: 0.8rem 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .mobile-menu nav a:hover {
+      color: var(--red);
+      background: var(--soft);
+    }
+
+    .mobile-menu nav .mobile-menu-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.3rem;
+      color: #fff;
+      background: var(--red);
+    }
+  }
+</style>

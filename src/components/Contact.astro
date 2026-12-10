@@ -1,110 +1,156 @@
----
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaFacebookF, FaTwitter, FaInstagram, FaTiktok, FaLinkedin, FaYoutube, FaHeart, FaCreditCard, FaUniversity } from 'react-icons/fa';
----
-<section id="contact" class="py-20 bg-green-50">
-  <div class="container mx-auto px-6">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-4xl font-bold text-green-900 mb-4">Get in Touch</h2>
-      <p class="text-lg text-green-700">Feel free to reach out for any inquiries or collaborations.</p>
+<section id="contact" class="contact-section" aria-labelledby="contact-title">
+  <div class="contact-shell">
+    <div class="contact-copy">
+      <p class="section-kicker">GET IN TOUCH</p>
+      <h2 id="contact-title">Let’s talk<br /><span>about Meru.</span></h2>
+      <p>Share what matters to you and your community. A stronger vision begins by listening.</p>
+      <a class="contact-button" href="mailto:archmanyara@gmail.com?subject=My%20vision%20for%20Meru">Write to Antony <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-3 md:grid-cols-1 gap-8 mt-12">
-      <!-- Contact Info -->
-      <div class="bg-white p-8 rounded-2xl shadow-md border border-green-200">
-        <h3 class="text-2xl font-semibold text-green-900 mb-6 text-center">Contact Information</h3>
-        <div class="space-y-6">
-          <div class="flex items-center space-x-4">
-            <FaEnvelope class="w-7 h-7 text-green-500" />
-            <div>
-              <p class="font-semibold text-green-800">Email</p>
-              <a href="mailto:archmanyara@gmail.com" class="text-green-700 hover:text-green-600">
-                archmanyara@gmail.com
-              </a>
-            </div>
-          </div>
-          
-          <div class="flex items-center space-x-4">
-            <FaPhone class="w-7 h-7 text-green-500" />
-            <div>
-              <p class="font-semibold text-green-800">Phone</p>
-              <p class="text-green-700">+254 701026344</p>
-            </div>
-          </div>
-          
-          <div class="flex items-center space-x-4">
-            <FaMapMarkerAlt class="w-7 h-7 text-green-500" />
-            <div>
-              <p class="font-semibold text-green-800">Address</p>
-              <p class="text-green-700">P.O. Box 15022 - 00100, Nairobi, Kenya</p>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Donation Information -->
-      <div class="bg-white p-8 rounded-2xl shadow-md border border-green-200">
-        <h3 class="text-2xl font-semibold text-green-900 mb-6 text-center">
-          Donate to Support My Work
-        </h3>
-        <div class="space-y-6">
-          <div class="text-center mb-4">
-            <p class="text-green-700 text-sm">Together, we can make a difference in our communities</p>
-          </div>
-          
-          <div class="flex items-start space-x-4">
-            <FaUniversity class="w-7 h-7 text-green-500 mt-1" />
-            <div>
-              <p class="font-semibold text-green-800">Bank Transfer</p>
-              <p class="text-green-700 text-sm">FAMILY BANK</p>
-              <p class="text-green-700 text-xs">Manyara Muchui Antony</p>
-              <p class="text-green-700 font-mono text-xs">A/C: 035000063447</p>
-              <p class="text-green-700 text-xs">Branch: FAMILY BANK TOWERS RETAIL</p>
-              <p class="text-green-700 text-xs">Branch Code: 035</p>
-              <p class="text-green-700 text-xs">Swift: FABLKENA</p>
-            </div>
-          </div>
-          
-          <div class="flex items-center space-x-4">
-            <FaCreditCard class="w-7 h-7 text-green-500" />
-            <div>
-              <p class="font-semibold text-green-800">PayPal</p>
-              <p class="text-green-700 text-sm">archmanyara@gmail.com</p>
-            </div>
-          </div>
-          
-          <div class="flex items-center space-x-4">
-            <div class="w-7 h-7 bg-orange-500 rounded text-white flex items-center justify-center font-bold text-sm">₿</div>
-            <div>
-              <p class="font-semibold text-green-800">Bitcoin</p>
-              <p class="text-green-700 font-mono text-xs break-all">1DPhnTSb1D8meHJGZU8y19vwzVdGip5orw</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Social Media -->
-      <div class="bg-white p-8 rounded-2xl shadow-md border border-green-200">
-        <h3 class="text-2xl font-semibold text-green-900 mb-6 text-center">Follow Hon. Antony Manyara</h3>
-        <div class="flex justify-center space-x-4 flex-wrap gap-4">
-          <a href="https://www.facebook.com/hon.antonymanyara/" class="text-green-700 hover:text-blue-600 transition duration-300" target="_blank">
-            <FaFacebookF class="w-8 h-8" />
-          </a>
-          <a href="https://x.com/antonymanyara?lang=en" class="text-green-700 hover:text-blue-600 transition duration-300" target="_blank">
-            <FaTwitter class="w-8 h-8" />
-          </a>
-          <a href="https://www.instagram.com/hon.antonymanyara/" class="text-green-700 hover:text-pink-500 transition duration-300" target="_blank">
-            <FaInstagram class="w-8 h-8" />
-          </a>
-          <a href="https://www.linkedin.com/in/arch-antony-manyara-b8863195/?originalSubdomain=ke" class="text-green-700 hover:text-blue-700 transition duration-300" target="_blank">
-            <FaLinkedin class="w-8 h-8" />
-          </a>
-          <a href="https://www.tiktok.com/@hon.antonymanyara" class="text-green-700 hover:text-blue-700 transition duration-300" target="_blank">
-            <FaTiktok class="w-8 h-8" />
-          </a>
-          <a href="https://www.youtube.com/watch?v=k4gVjVpBWcE&ab_channel=MutembeiTV" class="text-green-700 hover:text-red-500 transition duration-300" target="_blank">
-            <FaYoutube class="w-8 h-8" />
-          </a>
+    <div class="contact-details">
+      <div class="contact-detail"><span>EMAIL</span><a href="mailto:archmanyara@gmail.com">archmanyara@gmail.com</a></div>
+      <div class="contact-detail"><span>PHONE</span><a href="tel:+254701026344">+254 701 026 344</a></div>
+      <div class="contact-detail"><span>POST</span><p>P.O. Box 15022 - 00100<br />Nairobi, Kenya</p></div>
+      <div class="contact-socials">
+        <span>FOLLOW ALONG</span>
+        <div>
+          <a href="https://www.facebook.com/hon.antonymanyara/" target="_blank" rel="noopener noreferrer">Facebook <i aria-hidden="true">↗</i></a>
+          <a href="https://x.com/antonymanyara?lang=en" target="_blank" rel="noopener noreferrer">X <i aria-hidden="true">↗</i></a>
+          <a href="https://www.instagram.com/hon.antonymanyara/" target="_blank" rel="noopener noreferrer">Instagram <i aria-hidden="true">↗</i></a>
+          <a href="https://ke.linkedin.com/in/arch-antony-manyara-b8863195" target="_blank" rel="noopener noreferrer">LinkedIn <i aria-hidden="true">↗</i></a>
+          <a href="https://www.tiktok.com/@hon.antonymanyara" target="_blank" rel="noopener noreferrer">TikTok <i aria-hidden="true">↗</i></a>
+          <a href="https://www.youtube.com/watch?v=k4gVjVpBWcE&ab_channel=MutembeiTV" target="_blank" rel="noopener noreferrer">YouTube <i aria-hidden="true">↗</i></a>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .contact-section {
+    padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+    background: #fff;
+  }
+
+  .contact-shell {
+    display: grid;
+    grid-template-columns: 1fr 0.75fr;
+    gap: clamp(3rem, 9vw, 7.5rem);
+    width: min(calc(100% - 3rem), 1200px);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 2px solid #111;
+  }
+
+  .section-kicker {
+    margin: 0 0 1.25rem;
+    color: var(--red);
+    font-size: 0.67rem;
+    font-weight: 850;
+    letter-spacing: 0.18em;
+  }
+
+  h2 {
+    margin: 0;
+    color: #333;
+    font-size: clamp(3rem, 6.5vw, 5.8rem);
+    font-weight: 790;
+    letter-spacing: -0.075em;
+    line-height: 0.94;
+  }
+
+  h2 span {
+    color: var(--red);
+  }
+
+  .contact-copy > p:not(.section-kicker) {
+    max-width: 440px;
+    margin: 1.4rem 0 1.7rem;
+    color: #444;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .contact-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 52px;
+    padding: 0.85rem 1.15rem;
+    color: #fff;
+    background: var(--red);
+    font-size: 0.8rem;
+    font-weight: 850;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .contact-details {
+    align-self: center;
+    border-top: 2px solid #111;
+  }
+
+  .contact-detail,
+  .contact-socials {
+    display: grid;
+    gap: 0.55rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #999;
+  }
+
+  .contact-detail > span,
+  .contact-socials > span {
+    color: var(--red);
+    font-size: 0.64rem;
+    font-weight: 850;
+    letter-spacing: 0.17em;
+  }
+
+  .contact-detail a {
+    width: fit-content;
+    color: #222;
+    font-size: clamp(0.98rem, 1.7vw, 1.25rem);
+    font-weight: 680;
+    text-decoration: none;
+  }
+
+  .contact-detail a:hover,
+  .contact-socials a:hover {
+    color: var(--red);
+  }
+
+  .contact-detail p {
+    margin: 0;
+    color: #333;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .contact-socials > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+  }
+
+  .contact-socials a {
+    color: #333;
+    font-size: 0.82rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .contact-socials i {
+    color: var(--red);
+    font-size: 0.65rem;
+    font-style: normal;
+  }
+
+  @media (max-width: 760px) {
+    .contact-shell {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      width: min(calc(100% - 2rem), 700px);
+    }
+  }
+</style>

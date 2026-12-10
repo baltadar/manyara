@@ -1,55 +1,233 @@
 ---
-const mediaItems = [
-  {
-    type: "video",
-    title: "Interview on Youth Leadership",
-    url: "https://www.youtube.com/embed/mSGG1U9rCEM?si=GsIj0f5xQmsOQiVm"
-  },
-  {
-    type: "video",
-    title: "Call for Release of Arrested Students",
-    url: "https://www.youtube.com/embed/k4gVjVpBWcE?si=fNheewa8wQ0STpe8"
-  },
-  {
-    type: "video",
-    title: "Interview with Milele FM",
-    url: "https://www.youtube.com/embed/1HIX4H1kjWM?si=xgVIHeiAGf516RTV"
-  },
+const videos = [
+  { id: 'mSGG1U9rCEM', title: 'Interview on youth leadership' },
+  { id: 'k4gVjVpBWcE', title: 'Call for release of arrested students' },
+  { id: '1HIX4H1kjWM', title: 'Conversation with Milele FM' },
 ];
 ---
 
-<section id="media-gallery" class="py-20 bg-gradient-to-b from-purple-900 to-purple-700 text-white">
-  <div class="container mx-auto px-4">
-    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white">Media & Gallery</h2>
-
-    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
-      {
-        mediaItems.map((item) => (
-          <div class="bg-white p-6 rounded-lg shadow-md text-gray-900">
-            <h3 class="text-lg font-semibold mb-2">{item.title}</h3>
-            {
-              item.type === "video" ? (
-                <iframe 
-                  class="w-full h-56 rounded-lg"
-                  src={item.url}
-                  title={item.title}
-                  allowfullscreen
-                ></iframe>
-              ) : (
-                <img src={item.url} alt={item.title} class="w-full h-56 object-cover rounded-lg" />
-              )
-            }
-          </div>
-        ))
-      }
+<section id="media-gallery" class="media-section" aria-labelledby="media-title">
+  <div class="media-shell">
+    <div class="media-heading">
+      <div>
+        <p class="section-kicker"><span>04</span> IN THE MEDIA</p>
+        <h2 id="media-title">Listen to<br /><span>Antony.</span></h2>
+      </div>
+      <p>Conversations about leadership, youth advocacy and the issues shaping Kenya’s future.</p>
     </div>
 
-    <!-- Tagembed Widget Section -->
-    <div class="max-w-6xl mx-auto">
-      <div class="tagembed-widget w-full" style="width:100%;height:100%" data-widget-id="2166829" data-tags="false" view-url="https://widget.tagembed.com/2166829"></div>
+    <div class="media-grid">
+      {videos.map((video) => (
+        <a
+          class="media-card"
+          href={`https://www.youtube.com/watch?v=${video.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Watch ${video.title} on YouTube, opens in a new tab`}
+        >
+          <span class="media-image">
+            <img
+              src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+              alt=""
+              width="480"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="play-button" aria-hidden="true">▶</span>
+          </span>
+          <span class="media-card-copy">
+            <span class="media-label">VIDEO INTERVIEW</span>
+            <strong>{video.title}</strong>
+            <span class="watch-link">Watch on YouTube <span aria-hidden="true">↗</span></span>
+          </span>
+        </a>
+      ))}
     </div>
   </div>
-
-  <!-- Tagembed Script -->
-  <script src="https://widget.tagembed.com/embed.min.js" type="text/javascript" defer></script>
 </section>
+
+<style>
+  .media-section {
+    padding: clamp(5rem, 10vw, 9rem) 0;
+    background: var(--white);
+  }
+
+  .media-shell {
+    width: min(calc(100% - 3rem), var(--content));
+    margin: 0 auto;
+  }
+
+  .media-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0 0 1.2rem;
+    color: var(--red);
+    font-size: 0.7rem;
+    font-weight: 850;
+    letter-spacing: 0.19em;
+  }
+
+  .section-kicker span {
+    color: #a09a93;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 820;
+    letter-spacing: -0.075em;
+    line-height: 0.95;
+  }
+
+  h2 span {
+    color: var(--red);
+  }
+
+  .media-heading > p {
+    max-width: 420px;
+    margin: 0 0 0.3rem;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .media-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    text-decoration: none;
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+
+  .media-card:hover {
+    border-color: var(--ink);
+    transform: translateY(-3px);
+  }
+
+  .media-image {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #d8d2c9;
+  }
+
+  .media-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .play-button {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    padding-left: 3px;
+    border: 1px solid rgb(255 255 255 / 78%);
+    border-radius: 50%;
+    color: var(--white);
+    background: var(--red);
+    font-size: 0.9rem;
+    transform: translate(-50%, -50%);
+  }
+
+  .media-card-copy {
+    display: grid;
+    gap: 0.65rem;
+    padding: 1.3rem;
+  }
+
+  .media-label {
+    color: var(--red);
+    font-size: 0.63rem;
+    font-weight: 850;
+    letter-spacing: 0.16em;
+  }
+
+  .media-card-copy strong {
+    min-height: 2.6em;
+    font-size: 1.15rem;
+    font-weight: 780;
+    letter-spacing: -0.035em;
+    line-height: 1.25;
+  }
+
+  .watch-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.6rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .watch-link span {
+    color: var(--red);
+  }
+
+  @media (max-width: 760px) {
+    .media-shell {
+      width: min(calc(100% - 2rem), var(--content));
+    }
+
+    .media-heading {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .media-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .media-card {
+      display: grid;
+      grid-template-columns: minmax(120px, 0.7fr) 1fr;
+    }
+
+    .media-image {
+      height: 100%;
+      min-height: 150px;
+      aspect-ratio: auto;
+    }
+
+    .media-card-copy strong {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .media-card {
+      grid-template-columns: 1fr;
+    }
+
+    .media-image {
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>
