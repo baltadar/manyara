@@ -1,14 +1,16 @@
 <section id="about" class="meet-section" aria-labelledby="meet-title">
   <div class="meet-shell">
-    <img
-      class="meet-photo"
-      src="/antony-manyara-about.webp"
-      alt="Antony Manyara seated in a suit against a white background"
-      width="1000"
-      height="667"
-      loading="lazy"
-      decoding="async"
-    />
+    <figure class="meet-figure">
+      <img
+        class="meet-photo"
+        src="/antony-manyara-about.webp"
+        alt="Antony Manyara seated in a suit against a white background"
+        width="1000"
+        height="667"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
 
     <div class="meet-copy">
       <p class="section-kicker">MERU ROOTS <span>·</span> PUBLIC SERVICE</p>
@@ -32,6 +34,8 @@
 
 <style>
   .meet-section {
+    --meet-tint: #ebebeb;
+    --meet-sticky-top: 6.5rem; /* set to your header height + a little air */
     padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(5rem, 9vw, 8rem);
     background: #fff;
   }
@@ -39,26 +43,44 @@
   .meet-shell {
     display: grid;
     grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.18fr);
-    align-items: center;
+    align-items: start;
     gap: clamp(2.5rem, 7vw, 6.5rem);
-    width: min(calc(100% - 3rem), 1320px);
+    width: min(calc(100% - 3rem), 1240px);
     margin: 0 auto;
     padding: clamp(1rem, 2.5vw, 2rem);
     border: 2px solid var(--ink);
   }
 
-  .meet-photo {
+  /* The photo has a white background. A light panel plus multiply blending
+     turns that white into the panel colour, so the portrait reads as a
+     deliberate framed block instead of a white box that bleeds into the page.
+     It stays in view beside the long text, so it never has to be huge. */
+  .meet-figure {
+    position: sticky;
+    top: var(--meet-sticky-top);
+    align-self: start;
+    isolation: isolate;
     width: 100%;
-    min-height: 480px;
-    aspect-ratio: 4 / 5;
+    max-height: min(80svh, 600px);
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: var(--meet-tint);
+  }
+
+  .meet-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    object-position: 52% 38%;
-    background: #fff;
+    object-position: 48% 20%;
+    mix-blend-mode: multiply;
   }
 
   .meet-copy {
     max-width: 680px;
-    padding: 1.5rem clamp(0rem, 2vw, 1.5rem) 1.5rem 0;
+    padding: 0.5rem clamp(0rem, 2vw, 1.5rem) 1.5rem 0;
     color: #363636;
     font-size: clamp(1rem, 1.3vw, 1.12rem);
     line-height: 1.8;
@@ -153,21 +175,57 @@
     font-size: 1.2rem;
   }
 
+  /* Mobile: the name comes first, then a compact photo, then the story.
+     display: contents lets the text blocks be reordered around the photo
+     without changing the markup. */
   @media (max-width: 800px) {
     .meet-shell {
       grid-template-columns: 1fr;
-      gap: 2rem;
-      width: min(calc(100% - 2rem), 700px);
+      gap: 1.25rem;
+      width: min(calc(100% - 1.5rem), 700px);
       padding: 1rem;
     }
 
-    .meet-photo {
-      min-height: 0;
-      aspect-ratio: 4 / 3;
+    .meet-copy {
+      display: contents;
     }
 
-    .meet-copy {
-      padding: 0.3rem;
+    .meet-copy > * {
+      order: 4;
+    }
+
+    .meet-copy > .section-kicker {
+      order: 1;
+      margin: 0 0 -0.5rem;
+    }
+
+    .meet-copy > .meet-title {
+      order: 2;
+      margin: 0;
+    }
+
+    .meet-figure {
+      order: 3;
+      position: static;
+      aspect-ratio: 4 / 3;
+      max-height: min(52svh, 380px);
+    }
+
+    .meet-photo {
+      object-position: 48% 15%;
+    }
+
+    .meet-copy > p,
+    .meet-copy > p:not(.section-kicker, .meet-lede) {
+      margin: 0;
+    }
+
+    h2 {
+      font-size: clamp(2.4rem, 11vw, 3.6rem);
+    }
+
+    .inline-link {
+      margin-top: 0;
     }
   }
 </style>
