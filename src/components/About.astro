@@ -35,33 +35,29 @@
 <style>
   .meet-section {
     --meet-tint: #ebebeb;
-    --meet-sticky-top: 6.5rem; /* set to your header height + a little air */
-    padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(5rem, 9vw, 8rem);
+    padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 5rem);
     background: #fff;
   }
 
   .meet-shell {
     display: grid;
-    grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.18fr);
-    align-items: start;
-    gap: clamp(2.5rem, 7vw, 6.5rem);
+    grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
     width: min(calc(100% - 3rem), 1240px);
     margin: 0 auto;
-    padding: clamp(1rem, 2.5vw, 2rem);
+    padding: clamp(1rem, 2vw, 1.75rem);
     border: 2px solid var(--ink);
   }
 
   /* The photo has a white background. A light panel plus multiply blending
      turns that white into the panel colour, so the portrait reads as a
-     deliberate framed block instead of a white box that bleeds into the page.
-     It stays in view beside the long text, so it never has to be huge. */
+     deliberate framed block. The square frame is about as tall as the text,
+     so the whole section sits in one view with no scrolling inside it. */
   .meet-figure {
-    position: sticky;
-    top: var(--meet-sticky-top);
-    align-self: start;
+    position: relative;
     isolation: isolate;
     width: 100%;
-    max-height: min(80svh, 600px);
     margin: 0;
     overflow: hidden;
     aspect-ratio: 1 / 1;
@@ -74,22 +70,22 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 48% 20%;
+    object-position: 46% 20%;
     mix-blend-mode: multiply;
   }
 
   .meet-copy {
-    max-width: 680px;
-    padding: 0.5rem clamp(0rem, 2vw, 1.5rem) 1.5rem 0;
+    max-width: 640px;
+    padding: 0.25rem clamp(0rem, 1.5vw, 1rem) 0.25rem 0;
     color: #363636;
-    font-size: clamp(1rem, 1.3vw, 1.12rem);
-    line-height: 1.8;
+    font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+    line-height: 1.65;
   }
 
   .section-kicker {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1rem;
     color: var(--red);
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     font-weight: 850;
     letter-spacing: 0.18em;
   }
@@ -102,16 +98,16 @@
   .meet-title {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 3vw, 2.5rem);
-    margin-bottom: 2rem;
+    gap: clamp(0.9rem, 2.5vw, 2rem);
+    margin-bottom: 1.25rem;
   }
 
   .meet-mark {
     position: relative;
     display: inline-block;
-    padding: 0.25rem 0.45rem;
+    padding: 0.25rem 0.4rem;
     color: #000;
-    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
     font-weight: 900;
     letter-spacing: 0.08em;
     transform: rotate(-10deg);
@@ -139,31 +135,31 @@
   h2 {
     margin: 0;
     color: #353535;
-    font-size: clamp(3rem, 6.2vw, 5.5rem);
+    font-size: clamp(2.25rem, 4.4vw, 3.6rem);
     font-weight: 780;
-    letter-spacing: -0.065em;
-    line-height: 0.95;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
   }
 
   .meet-lede {
-    margin: 0 0 1.4rem;
+    margin: 0 0 1rem;
     color: #343434;
-    font-size: clamp(1.15rem, 1.65vw, 1.4rem);
+    font-size: clamp(1.02rem, 1.3vw, 1.18rem);
     font-weight: 550;
-    line-height: 1.65;
+    line-height: 1.55;
   }
 
   .meet-copy > p:not(.section-kicker, .meet-lede) {
-    margin: 0 0 1.2rem;
+    margin: 0 0 0.9rem;
   }
 
   .inline-link {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    margin-top: 0.5rem;
+    margin-top: 0.35rem;
     color: #333;
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 800;
     letter-spacing: 0.16em;
     text-decoration: none;
@@ -172,16 +168,20 @@
 
   .inline-link span {
     color: var(--red);
-    font-size: 1.2rem;
+    font-size: 1.15rem;
   }
 
-  /* Mobile: the name comes first, then a compact photo, then the story.
-     display: contents lets the text blocks be reordered around the photo
+  /* Mobile: label, name, compact photo, then the story.
+     display: contents lets the text blocks be ordered around the photo
      without changing the markup. */
   @media (max-width: 800px) {
+    .meet-section {
+      padding: 1rem 0 2.5rem;
+    }
+
     .meet-shell {
       grid-template-columns: 1fr;
-      gap: 1.25rem;
+      gap: 1rem;
       width: min(calc(100% - 1.5rem), 700px);
       padding: 1rem;
     }
@@ -196,7 +196,7 @@
 
     .meet-copy > .section-kicker {
       order: 1;
-      margin: 0 0 -0.5rem;
+      margin: 0 0 -0.25rem;
     }
 
     .meet-copy > .meet-title {
@@ -206,22 +206,27 @@
 
     .meet-figure {
       order: 3;
-      position: static;
       aspect-ratio: 4 / 3;
-      max-height: min(52svh, 380px);
+      max-height: min(44svh, 320px);
     }
 
     .meet-photo {
-      object-position: 48% 15%;
+      object-position: 46% 15%;
     }
 
     .meet-copy > p,
     .meet-copy > p:not(.section-kicker, .meet-lede) {
       margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .meet-copy > .meet-lede {
+      font-size: 1.04rem;
     }
 
     h2 {
-      font-size: clamp(2.4rem, 11vw, 3.6rem);
+      font-size: clamp(2.1rem, 9.5vw, 3rem);
     }
 
     .inline-link {
