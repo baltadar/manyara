@@ -72,22 +72,32 @@
     border-bottom: 1px solid #aaa;
   }
 
+  /* Links are bold and maroon. On hover they turn black and underline,
+     so there is still a visible change. */
   .footer-shell nav a,
   .footer-bottom a {
-    color: #333;
-    font-size: 0.78rem;
+    color: var(--red);
+    font-size: 0.8rem;
+    font-weight: 750;
     text-decoration: none;
+    transition: color 160ms ease;
   }
 
   .footer-shell nav a:hover,
   .footer-bottom a:hover {
-    color: var(--red);
+    color: #111;
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
 
+  .footer-shell nav a:focus-visible,
+  .footer-bottom a:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+
   .footer-shell nav span {
-    color: var(--red);
+    color: inherit;
   }
 
   .footer-bottom {
