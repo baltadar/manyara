@@ -1,3 +1,30 @@
+---
+const base = "https://res.cloudinary.com/dbgcwdes6/image/upload";
+const file = "v1797446691/WhatsApp_Image_2026-12-16_at_21.19.54_luy2zk.jpg";
+const poster = (w: number) => `${base}/f_auto,q_auto,c_limit,w_${w}/${file}`;
+// Replace with the candidate's name, seat and slogan from the poster.
+const posterAlt = "Campaign poster";
+
+const priorities = [
+  {
+    title: "Work for youth",
+    text: "Back practical routes to work and enterprise so young people can build a future here in Meru.",
+  },
+  {
+    title: "Health access for Meru residents",
+    text: "Advance reliable, affordable care that is easier to reach for families across the county.",
+  },
+  {
+    title: "Education that opens doors",
+    text: "Strengthen learning and skills pathways that prepare Meru’s young people for the future they choose.",
+  },
+  {
+    title: "Agriculture value addition",
+    text: "Support local processing, stronger market links and better returns for the farmers who power Meru.",
+  },
+];
+---
+
 <section id="vision" class="vision-section" aria-labelledby="vision-title">
   <div class="vision-shell">
     <div class="vision-heading">
@@ -10,36 +37,39 @@
       </p>
     </div>
 
-    <div class="priority-grid">
-      <article class="priority-card">
-        <span class="priority-number">01</span>
-        <h3>Work for youth</h3>
-        <p>Back practical routes to work and enterprise so young people can build a future here in Meru.</p>
-        <span class="priority-rule" aria-hidden="true"></span>
-      </article>
-      <article class="priority-card">
-        <span class="priority-number">02</span>
-        <h3>Health access for Meru residents</h3>
-        <p>Advance reliable, affordable care that is easier to reach for families across the county.</p>
-        <span class="priority-rule" aria-hidden="true"></span>
-      </article>
-      <article class="priority-card">
-        <span class="priority-number">03</span>
-        <h3>Education that opens doors</h3>
-        <p>Strengthen learning and skills pathways that prepare Meru’s young people for the future they choose.</p>
-        <span class="priority-rule" aria-hidden="true"></span>
-      </article>
-      <article class="priority-card">
-        <span class="priority-number">04</span>
-        <h3>Agriculture value addition</h3>
-        <p>Support local processing, stronger market links and better returns for the farmers who power Meru.</p>
-        <span class="priority-rule" aria-hidden="true"></span>
-      </article>
+    <div class="vision-body">
+      <button type="button" class="poster" id="poster-open" aria-haspopup="dialog">
+        <img src={poster(640)} alt={posterAlt} loading="lazy" decoding="async" />
+        <span>View poster ↗</span>
+      </button>
+
+      <div class="priority-grid">
+        {priorities.map((item, i) => (
+          <article class="priority-card">
+            <span class="priority-number">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <span class="priority-rule" aria-hidden="true"></span>
+          </article>
+        ))}
+      </div>
     </div>
 
     <a class="vision-link" href="#contact">Share what matters to you <span aria-hidden="true">↗</span></a>
   </div>
+
+  <dialog class="poster-dialog" id="poster-dialog" aria-label="Campaign poster">
+    <form method="dialog"><button aria-label="Close poster">✕</button></form>
+    <img src={poster(1400)} alt={posterAlt} loading="lazy" />
+  </dialog>
 </section>
+
+<script>
+  const dialog = document.getElementById("poster-dialog") as HTMLDialogElement | null;
+  document.getElementById("poster-open")?.addEventListener("click", () => dialog?.showModal());
+  // Clicking the dark backdrop closes the poster.
+  dialog?.addEventListener("click", (e) => e.target === dialog && dialog.close());
+</script>
 
 <style>
   .vision-section {
@@ -95,7 +125,15 @@
     line-height: 1.6;
   }
 
+  .vision-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 300px);
+    gap: 1rem;
+  }
+
   .priority-grid {
+    grid-column: 1;
+    grid-row: 1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border-top: 2px solid #111;
@@ -148,6 +186,68 @@
     background: var(--red);
   }
 
+  .poster {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    padding: 0;
+    border: 2px solid #111;
+    background: #f7f7f7;
+    cursor: zoom-in;
+  }
+
+  /* Absolute so the poster never makes the section taller than the grid. */
+  .poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .poster span {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.45rem 0.7rem;
+    color: #fff;
+    background: #111;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .poster-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    max-width: 94vw;
+    max-height: 94vh;
+    background: transparent;
+  }
+
+  .poster-dialog::backdrop {
+    background: rgb(0 0 0 / 0.82);
+  }
+
+  .poster-dialog img {
+    display: block;
+    max-width: 94vw;
+    max-height: 86vh;
+  }
+
+  .poster-dialog form {
+    text-align: right;
+  }
+
+  .poster-dialog button {
+    padding: 0.4rem 0.7rem;
+    border: 0;
+    background: #fff;
+    cursor: pointer;
+  }
+
   .vision-link {
     display: inline-flex;
     align-items: center;
@@ -164,6 +264,36 @@
   .vision-link span {
     color: var(--red);
     font-size: 1.1rem;
+  }
+
+  @media (max-width: 900px) {
+    .vision-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .priority-grid {
+      grid-row: 2;
+    }
+
+    .poster {
+      grid-column: 1;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.6rem;
+    }
+
+    .poster img {
+      position: static;
+      width: 72px;
+      height: 90px;
+    }
+
+    .poster span {
+      position: static;
+      color: #111;
+      background: none;
+    }
   }
 
   @media (max-width: 760px) {
