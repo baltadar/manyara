@@ -3,10 +3,10 @@
     <figure class="meet-figure">
       <img
         class="meet-photo"
-        src="/antony-manyara-about.webp"
-        alt="Antony Manyara seated in a suit against a white background"
-        width="1000"
-        height="667"
+        src="https://res.cloudinary.com/dbgcwdes6/image/upload/f_auto,q_auto,w_1000/v1797446691/WhatsApp_Image_2026-12-16_at_21.19.54_luy2zk.jpg"
+        alt="Campaign poster: Hon. Antony Manyara, HSC, Deputy Party Leader of NEDP, running for Senator of Meru County in 2027, beside NEDP Party Leader Mike Sonko"
+        width="1333"
+        height="1600"
         loading="lazy"
         decoding="async"
       />
@@ -36,7 +36,6 @@
   .meet-section {
     --party-blue: #0174c5;
     --party-maroon: #8a3c44;
-    --meet-tint: #e6eef7;
     padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 5rem);
     background: #fff;
   }
@@ -54,18 +53,15 @@
     border-bottom: 5px solid var(--party-blue);
   }
 
-  /* The photo has a white background. A light panel plus multiply blending
-     turns that white into the panel colour, so the portrait reads as a
-     deliberate framed block. The square frame is about as tall as the text,
-     so the whole section sits in one view with no scrolling inside it. */
+  /* The poster is a finished design with text near every edge, so it is shown
+     whole at its own 5:6 ratio, with no cropping and no blending. */
   .meet-figure {
     position: relative;
-    isolation: isolate;
     width: 100%;
     margin: 0;
     overflow: hidden;
-    aspect-ratio: 1 / 1;
-    background: var(--meet-tint);
+    aspect-ratio: 1333 / 1600;
+    background: #fff;
   }
 
   .meet-photo {
@@ -74,8 +70,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 46% 20%;
-    mix-blend-mode: multiply;
+    object-position: center;
   }
 
   .meet-copy {
@@ -175,8 +170,8 @@
     font-size: 1.15rem;
   }
 
-  /* Mobile: label, name, compact photo, then the story.
-     display: contents lets the text blocks be ordered around the photo
+  /* Mobile: label, name, poster, then the story.
+     display: contents lets the text blocks be ordered around the poster
      without changing the markup. */
   @media (max-width: 800px) {
     .meet-section {
@@ -210,12 +205,8 @@
 
     .meet-figure {
       order: 3;
-      aspect-ratio: 4 / 3;
-      max-height: min(44svh, 320px);
-    }
-
-    .meet-photo {
-      object-position: 46% 15%;
+      max-width: 440px;
+      margin-inline: auto;
     }
 
     .meet-copy > p,
