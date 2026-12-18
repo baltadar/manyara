@@ -114,16 +114,16 @@
     gap: 0.35rem 0.6rem;
     margin: 0;
     color: var(--party-maroon);
-    font-size: 0.72rem;
+    font-size: clamp(0.9rem, 1.2vw, 1.05rem); /* was 0.72rem */
     font-weight: 800;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em; /* was 0.14em */
     text-transform: uppercase;
   }
 
   .hero-kicker > span {
     flex: none;
-    width: 8px;
-    height: 8px;
+    width: 10px;  /* was 8px */
+    height: 10px; /* was 8px */
     border-radius: 50%;
     background: var(--party-blue);
   }
@@ -250,8 +250,8 @@
     }
 
     .hero-kicker {
-      font-size: 0.64rem;
-      letter-spacing: 0.1em;
+      font-size: 0.82rem;       /* was 0.64rem */
+      letter-spacing: 0.08em;   /* was 0.1em */
     }
 
     .hero-follow {
