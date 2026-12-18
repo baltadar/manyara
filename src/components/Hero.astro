@@ -18,9 +18,41 @@
       <p class="hero-summary">
         Born and raised in Meru, Antony Manyara is the Deputy Party Leader of the National Economic Development Party (NEDP). A passionate youth leader and an architect by profession, Antony was formerly the Chairman of the University of Nairobi Students’ Association and Kenya’s representative to the Commonwealth Youth Council, among other notable national and regional roles. Now he is running for Senator of Meru County in the 2027 General Election.
       </p>
-      <div class="hero-actions">
-        <a class="action action-primary" href="#about">Meet Antony</a>
-        <a class="action action-text" href="#vision">Why I’m running <span aria-hidden="true">→</span></a>
+
+      <div class="hero-follow">
+        <p class="follow-label" id="follow-label">Follow on</p>
+        <ul class="follow-list" aria-labelledby="follow-label">
+          <li>
+            <a class="social" href="https://www.facebook.com/hon.antonymanyara/" target="_blank" rel="noopener noreferrer" aria-label="Facebook, opens in a new tab">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="https://www.instagram.com/hon.antonymanyara/" target="_blank" rel="noopener noreferrer" aria-label="Instagram, opens in a new tab">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="https://x.com/antonymanyara?lang=en" target="_blank" rel="noopener noreferrer" aria-label="X, opens in a new tab">
+              <svg class="solid" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="https://www.tiktok.com/@hon.antonymanyara" target="_blank" rel="noopener noreferrer" aria-label="TikTok, opens in a new tab">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="https://ke.linkedin.com/in/arch-antony-manyara-b8863195" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="social" href="https://www.youtube.com/watch?v=k4gVjVpBWcE&ab_channel=MutembeiTV" target="_blank" rel="noopener noreferrer" aria-label="YouTube, opens in a new tab">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9"/></svg>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
   </div>
@@ -115,45 +147,67 @@
     line-height: 1.7;
   }
 
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.6rem;
+  /* Follow On: a small label above a row of round icon buttons. */
+  .hero-follow {
     margin-top: 2rem;
   }
 
-  .action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.65rem;
-    min-height: 48px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-decoration: none;
+  .follow-label {
+    margin: 0 0 0.75rem;
+    color: var(--party-maroon);
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
-  .action-primary {
-    padding: 0.75rem 1.3rem;
-    color: #fff;
-    background: #000;
-    transition: background 160ms ease;
+  .follow-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .action-primary:hover {
-    background: var(--party-blue);
-  }
-
-  .action-text {
+  .social {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
     color: var(--ink);
+    background: #fff;
+    transition: color 160ms ease, background 160ms ease, border-color 160ms ease, transform 160ms ease;
   }
 
-  .action-text span {
-    color: var(--party-maroon);
-    font-size: 1.2rem;
+  .social:hover,
+  .social:focus-visible {
+    border-color: var(--party-blue);
+    color: #fff;
+    background: var(--party-blue);
+    transform: translateY(-2px);
+  }
+
+  .social:focus-visible {
+    outline: 3px solid var(--party-maroon);
+    outline-offset: 3px;
+  }
+
+  .social svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .social svg.solid {
+    fill: currentColor;
+    stroke: none;
   }
 
   /* Tablet and mobile: stacked, with a wide crop that keeps his face and
@@ -200,8 +254,17 @@
       letter-spacing: 0.1em;
     }
 
-    .hero-actions {
+    .hero-follow {
       margin-top: 1.6rem;
+    }
+
+    .follow-list {
+      gap: 0.5rem;
+    }
+
+    .social {
+      width: 44px;
+      height: 44px;
     }
   }
 </style>
