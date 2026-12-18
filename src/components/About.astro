@@ -34,7 +34,9 @@
 
 <style>
   .meet-section {
-    --meet-tint: #ebebeb;
+    --party-blue: #0174c5;
+    --party-maroon: #8a3c44;
+    --meet-tint: #e6eef7;
     padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 5rem);
     background: #fff;
   }
@@ -48,6 +50,8 @@
     margin: 0 auto;
     padding: clamp(1rem, 2vw, 1.75rem);
     border: 2px solid var(--ink);
+    border-top: 5px solid var(--party-maroon);
+    border-bottom: 5px solid var(--party-blue);
   }
 
   /* The photo has a white background. A light panel plus multiply blending
@@ -84,7 +88,7 @@
 
   .section-kicker {
     margin: 0 0 1rem;
-    color: var(--red);
+    color: var(--party-maroon);
     font-size: 0.64rem;
     font-weight: 850;
     letter-spacing: 0.18em;
@@ -92,7 +96,7 @@
 
   .section-kicker span {
     padding: 0 0.3rem;
-    color: #777;
+    color: var(--party-blue);
   }
 
   .meet-title {
@@ -119,7 +123,7 @@
     right: 0;
     left: 0;
     height: 3px;
-    background: #000;
+    background: var(--party-blue);
     content: "";
     transform: skewY(-10deg);
   }
@@ -167,7 +171,7 @@
   }
 
   .inline-link span {
-    color: var(--red);
+    color: var(--party-maroon);
     font-size: 1.15rem;
   }
 
