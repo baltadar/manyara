@@ -13,8 +13,8 @@
     </figure>
 
     <div class="hero-copy">
-      <p class="hero-kicker"><span aria-hidden="true"></span> Senatorial aspirant <i>·</i> Meru County <i>·</i> 2027 General Election</p>
-      <h1 id="hero-title">Meru Deserves Better</h1>
+      <p class="hero-kicker"><span aria-hidden="true"></span> Dr. Hon. Antony Muchui Manyara, HSC.</p>
+      <h1 id="hero-title">Meru Deserves a Better Senator</h1>
       <p class="hero-summary">
         Born and raised in Meru, Antony Manyara is the Deputy Party Leader of the National Economic Development Party (NEDP). A passionate youth leader and an architect by profession, Antony was formerly the Chairman of the University of Nairobi Students’ Association and Kenya’s representative to the Commonwealth Youth Council, among other notable national and regional roles. Now he is running for Senator of Meru County in the 2027 General Election.
       </p>
@@ -28,6 +28,8 @@
 
 <style>
   .hero {
+    --party-blue: #0174c5;
+    --party-maroon: #8a3c44;
     padding: clamp(1.25rem, 3vw, 2.25rem) 0 clamp(2.5rem, 5vw, 4.5rem);
     background: #fff;
   }
@@ -41,6 +43,8 @@
     margin: 0 auto;
     padding: clamp(1rem, 2vw, 1.75rem);
     border: 2px solid var(--ink);
+    border-top: 5px solid var(--party-maroon);
+    border-bottom: 5px solid var(--party-blue);
   }
 
   /* The ratio gives the photo a fixed, roomy frame. The crop is anchored to
@@ -77,7 +81,7 @@
     align-items: center;
     gap: 0.35rem 0.6rem;
     margin: 0;
-    color: var(--ink);
+    color: var(--party-maroon);
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -89,22 +93,17 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--red);
-  }
-
-  .hero-kicker i {
-    color: var(--red);
-    font-style: normal;
+    background: var(--party-blue);
   }
 
   h1 {
     margin: 1.25rem 0 1.4rem;
-    color: var(--ink);
-    font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+    color: var(--party-maroon);
+    font-size: clamp(2rem, 3.7vw, 3.05rem);
     font-weight: 850;
     letter-spacing: -0.03em;
     word-spacing: 0.08em;
-    line-height: 1.05;
+    line-height: 1.08;
     text-wrap: balance;
   }
 
@@ -145,7 +144,7 @@
   }
 
   .action-primary:hover {
-    background: var(--red);
+    background: var(--party-blue);
   }
 
   .action-text {
@@ -153,7 +152,7 @@
   }
 
   .action-text span {
-    color: var(--red);
+    color: var(--party-maroon);
     font-size: 1.2rem;
   }
 
@@ -187,7 +186,7 @@
 
     h1 {
       margin: 1rem 0 1rem;
-      font-size: clamp(2.3rem, 9.5vw, 3.2rem);
+      font-size: clamp(1.9rem, 8vw, 2.7rem);
     }
   }
 
